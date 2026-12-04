@@ -1,4 +1,5 @@
-# TechBox
+# techbox-fastapi-mysql
+Projeto de uma api para estoque e vendas, utilizando python com fastapi e mysql.
 
 API de vendas com FastAPI e MySQL 8.4. O catálogo inicial tem seis produtos.
 

@@ -26,3 +26,7 @@ Os preços são inteiros em centavos. Cada pedido pertence a um cliente e tem pe
 No MySQL, cada mudança nos itens ou na situação bloqueia a linha do pedido com `SELECT ... FOR UPDATE`. A confirmação processa os produtos em ordem de ID, condiciona cada baixa ao saldo disponível e grava tudo em uma transação InnoDB. Se qualquer baixa falhar, a transação inteira é revertida.
 
 Os relatórios de vendas consideram pedidos confirmados. O período aceita datas com fuso horário e considera o início inclusivo e o fim exclusivo, em UTC.
+
+## Modelagem e persistência
+
+O [diagrama entidade-relacionamento](docs/modelagem.md#diagrama-entidade-relacionamento) apresenta as cardinalidades da loja. O [modelo relacional e a justificativa técnica](docs/modelagem.md#modelo-relacional) explicam os atributos, as chaves, as restrições, os índices e a confirmação de pedidos concorrentes.

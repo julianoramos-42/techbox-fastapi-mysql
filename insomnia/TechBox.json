@@ -1,0 +1,408 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "insomnia.desktop.app:v11.0.0",
+  "resources": [
+    {
+      "_type": "workspace",
+      "_id": "wrk_techbox",
+      "parentId": null,
+      "name": "TechBox",
+      "scope": "collection"
+    },
+    {
+      "_type": "environment",
+      "_id": "env_techbox",
+      "parentId": "wrk_techbox",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8000"
+      }
+    },
+    {
+      "_type": "request_group",
+      "_id": "fld_1",
+      "parentId": "wrk_techbox",
+      "name": "01 Cadastros",
+      "metaSortKey": 1
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox1",
+      "parentId": "fld_1",
+      "name": "01 Cadastrar cliente",
+      "method": "POST",
+      "url": "{{ _.base_url }}/clientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Silva\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "afterResponseScript": "if (insomnia.response.code === 201) insomnia.environment.set(\"cliente\", insomnia.response.json().id);",
+      "metaSortKey": 1
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox2",
+      "parentId": "fld_1",
+      "name": "02 Cadastrar Mouse de teste",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Mouse de teste\",\n  \"estoque\": 5,\n  \"preco_centavos\": 4990,\n  \"situacao\": \"ATIVO\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "afterResponseScript": "if (insomnia.response.code === 201) insomnia.environment.set(\"produto\", insomnia.response.json().id);",
+      "metaSortKey": 2
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox3",
+      "parentId": "fld_1",
+      "name": "03 Cadastrar Cabo de teste",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Cabo de teste\",\n  \"estoque\": 5,\n  \"preco_centavos\": 4990,\n  \"situacao\": \"ATIVO\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "afterResponseScript": "if (insomnia.response.code === 201) insomnia.environment.set(\"extra\", insomnia.response.json().id);",
+      "metaSortKey": 3
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox4",
+      "parentId": "fld_1",
+      "name": "04 Listar produtos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 4
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox5",
+      "parentId": "fld_1",
+      "name": "05 Consultar produto",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/{{ _.produto }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 5
+    },
+    {
+      "_type": "request_group",
+      "_id": "fld_2",
+      "parentId": "wrk_techbox",
+      "name": "02 Compra",
+      "metaSortKey": 2
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox6",
+      "parentId": "fld_2",
+      "name": "06 Abrir pedido",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cliente_id\": {{ _.cliente }},\n  \"itens\": [\n    {\n      \"produto_id\": {{ _.produto }},\n      \"quantidade\": 2\n    }\n  ]\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "afterResponseScript": "if (insomnia.response.code === 201) insomnia.environment.set(\"pedido\", insomnia.response.json().id);",
+      "metaSortKey": 6
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox7",
+      "parentId": "fld_2",
+      "name": "07 Alterar preço atual para R$ 59,90",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/produtos/{{ _.produto }}",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"preco_centavos\": 5990\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 7
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox8",
+      "parentId": "fld_2",
+      "name": "08 Adicionar cabo",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/{{ _.pedido }}/itens",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"produto_id\": {{ _.extra }},\n  \"quantidade\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 8
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox9",
+      "parentId": "fld_2",
+      "name": "09 Remover cabo",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/pedidos/{{ _.pedido }}/itens/{{ _.extra }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 9
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox10",
+      "parentId": "fld_2",
+      "name": "10 Consultar pedido com itens",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pedidos/{{ _.pedido }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 10
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox11",
+      "parentId": "fld_2",
+      "name": "11 Confirmar compra",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/{{ _.pedido }}/confirmar",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 11
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox12",
+      "parentId": "fld_2",
+      "name": "12 Consultar total histórico (9980 centavos)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pedidos/{{ _.pedido }}/total",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 12
+    },
+    {
+      "_type": "request_group",
+      "_id": "fld_3",
+      "parentId": "wrk_techbox",
+      "name": "03 Cancelamento",
+      "metaSortKey": 3
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox13",
+      "parentId": "fld_3",
+      "name": "13 Abrir outro pedido",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cliente_id\": {{ _.cliente }},\n  \"itens\": [\n    {\n      \"produto_id\": {{ _.produto }},\n      \"quantidade\": 2\n    }\n  ]\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "afterResponseScript": "if (insomnia.response.code === 201) insomnia.environment.set(\"outro\", insomnia.response.json().id);",
+      "metaSortKey": 13
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox14",
+      "parentId": "fld_3",
+      "name": "14 Cancelar pedido aberto",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/{{ _.outro }}/cancelar",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 14
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox15",
+      "parentId": "fld_3",
+      "name": "15 Listar pedidos da cliente",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes/{{ _.cliente }}/pedidos",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 15
+    },
+    {
+      "_type": "request_group",
+      "_id": "fld_4",
+      "parentId": "wrk_techbox",
+      "name": "04 Relatórios",
+      "metaSortKey": 4
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox16",
+      "parentId": "fld_4",
+      "name": "16 Quantidade vendida por produto",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/quantidades-vendidas",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 16
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox17",
+      "parentId": "fld_4",
+      "name": "17 Total confirmado no período",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/total-confirmado?inicio=2020-01-01T00:00:00Z&fim=2100-01-01T00:00:00Z",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 17
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox18",
+      "parentId": "fld_4",
+      "name": "18 Produtos nunca vendidos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/nunca-vendidos",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 18
+    },
+    {
+      "_type": "request_group",
+      "_id": "fld_5",
+      "parentId": "wrk_techbox",
+      "name": "05 Estoque insuficiente",
+      "metaSortKey": 5
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox19",
+      "parentId": "fld_5",
+      "name": "19 Abrir pedido acima do estoque",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cliente_id\": {{ _.cliente }},\n  \"itens\": [\n    {\n      \"produto_id\": {{ _.produto }},\n      \"quantidade\": 1\n    },\n    {\n      \"produto_id\": {{ _.extra }},\n      \"quantidade\": 100\n    }\n  ]\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "afterResponseScript": "if (insomnia.response.code === 201) insomnia.environment.set(\"falha\", insomnia.response.json().id);",
+      "metaSortKey": 19
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox20",
+      "parentId": "fld_5",
+      "name": "20 Tentar confirmar (esperado 409)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/{{ _.falha }}/confirmar",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 20
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox21",
+      "parentId": "fld_5",
+      "name": "21 Verificar pedido ainda aberto",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pedidos/{{ _.falha }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 21
+    },
+    {
+      "_type": "request",
+      "_id": "req_techbox22",
+      "parentId": "fld_5",
+      "name": "22 Conferir saldo do mouse (3 unidades)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/{{ _.produto }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "afterResponseScript": "",
+      "metaSortKey": 22
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: techbox
+      MYSQL_USER: techbox
+      MYSQL_PASSWORD: local-techbox
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - dados:/var/lib/mysql
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u $$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT pedido_id FROM itens LIMIT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+  api:
+    build: .
+    environment:
+      DB_HOST: mysql
+      DB_USER: techbox
+      DB_PASSWORD: local-techbox
+      DB_NAME: techbox
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+volumes:
+  dados:
